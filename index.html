@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИнфоБот — подготовка к ОГЭ и ЕГЭ</title>
+<style>
+:root { --black: #171717; --pink: #ffc9d6; --white: #f7f3f4; --gray: #aaa1a5; --border: #66545b; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #d7d2d3; color: var(--white); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding-top: 28px; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+.page { max-width: 1100px; margin: 0 auto 60px; background: var(--black); overflow: hidden; border-radius: 30px; }
+.hero { min-height: 540px; padding: 35px 5% 50px; position: relative; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(ellipse at 75% 30%, #60404b 0%, transparent 50%), linear-gradient(135deg, #33252b, #171717 70%); }
+.hero-nav { display: flex; justify-content: space-between; align-items: center; border: 1px solid #80636e; border-radius: 40px; padding: 12px 18px; font-size: 12px; color: var(--pink); gap: 20px; }
+.hero-links { display: flex; gap: 25px; }
+.hero-links a:hover { color: white; }
+.hero-content { margin-top: 85px; position: relative; z-index: 1; }
+.eyebrow { color: var(--pink); font-size: 13px; font-weight: 800; margin-bottom: 20px; text-transform: uppercase; }
+.hero h1 { font-size: clamp(55px, 10vw, 125px); line-height: 0.9; letter-spacing: -6px; font-weight: 800; color: var(--pink); text-transform: uppercase; }
+.hero-bottom { display: flex; justify-content: space-between; align-items: end; margin-top: 45px; gap: 20px; }
+.hero-bottom p { max-width: 360px; color: #e6d9dd; font-size: 14px; line-height: 1.6; }
+.pink-button { display: inline-block; border: none; background: var(--pink); color: var(--black); border-radius: 30px; padding: 14px 25px; font-size: 13px; font-weight: 800; transition: 0.2s; }
+.pink-button:hover { background: white; transform: translateY(-2px); }
+.outline-button { display: inline-block; border: 1px solid var(--pink); background: transparent; color: var(--pink); border-radius: 30px; padding: 13px 22px; font-size: 13px; font-weight: 800; transition: 0.2s; }
+.outline-button:hover { background: var(--pink); color: var(--black); }
+.section { padding: 80px 5%; }
+.section-title { font-size: clamp(38px, 6vw, 76px); line-height: 0.95; letter-spacing: -3px; text-transform: uppercase; color: var(--pink); margin-bottom: 45px; }
+.section-number { font-size: 12px; color: var(--pink); margin-bottom: 18px; letter-spacing: 2px; }
+.exam-grid, .features, .fipi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.exam-card { min-height: 300px; padding: 28px; border-radius: 25px; background: var(--pink); color: var(--black); display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s; }
+.exam-card:hover { background: white; transform: translateY(-4px); }
+.exam-card .number { font-size: 14px; font-weight: 800; }
+.exam-card h3 { font-size: clamp(60px, 9vw, 110px); line-height: 0.9; letter-spacing: -5px; }
+.exam-card p { max-width: 260px; font-size: 14px; line-height: 1.6; }
+.exam-card .card-link { margin-top: 25px; font-weight: 800; font-size: 14px; }
+.feature { min-height: 185px; border: 1px solid var(--border); border-radius: 22px; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s; }
+.feature:hover { border-color: var(--pink); background: #211b1e; }
+.feature h3 { color: var(--pink); font-size: 22px; }
+.feature p { color: #c6b8bd; font-size: 13px; line-height: 1.6; max-width: 300px; }
+.feature .feature-number { color: var(--pink); font-size: 12px; }
+.practice-box { border: 1px solid var(--border); border-radius: 25px; padding: 30px; background: #211b1e; margin-bottom: 24px; }
+.practice-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 18px; }
+.practice-controls label { display: flex; flex-direction: column; gap: 8px; color: var(--pink); font-size: 12px; font-weight: 700; }
+.practice-controls select, .practice-controls input { min-height: 46px; border: 1px solid #80636e; border-radius: 12px; background: #171717; color: var(--white); padding: 10px 14px; font: inherit; }
+.quick-nums { margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
+.quick-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.quick-label { font-size: 12px; color: #c6b8bd; font-weight: 700; min-width: 75px; }
+.num-pill { border: 1px solid #80636e; background: #171717; color: var(--pink); border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 700; }
+.num-pill.part2 { border-style: dashed; }
+.num-pill:hover, .num-pill.active { background: var(--pink); color: var(--black); border-color: var(--pink); }
+.practice-task { border-radius: 18px; background: #171717; padding: 24px; color: #e9dfe3; line-height: 1.7; }
+.practice-task h3 { color: var(--pink); margin-bottom: 12px; }
+.practice-task p { margin-bottom: 14px; }
+.practice-note { color: #c6b8bd; font-size: 13px; }
+.practice-link { color: var(--pink); text-decoration: underline; font-size: 14px; }
+.code-block { background: #241e22; border: 1px solid #49373e; border-radius: 12px; padding: 14px; font-family: monospace; font-size: 13px; color: #ffc9d6; white-space: pre-wrap; margin: 12px 0; }
+.timer-display { font-size: clamp(42px, 7vw, 72px); font-weight: 800; color: var(--pink); letter-spacing: -2px; margin: 15px 0; font-variant-numeric: tabular-nums; }
+.timer-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+.fipi-card { background: #171717; padding: 20px; border-radius: 16px; border: 1px solid #3d3036; }
+.tutor { background: var(--pink); color: var(--black); padding: 40px; border-radius: 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; }
+.tutor h2 { font-size: clamp(35px, 5vw, 65px); line-height: 0.95; letter-spacing: -3px; text-transform: uppercase; margin-bottom: 25px; }
+.tutor p { line-height: 1.7; font-size: 14px; margin-bottom: 25px; }
+.tutor .pink-button { background: var(--black); color: var(--pink); }
+.chat-preview { background: var(--black); color: white; border-radius: 20px; padding: 22px; min-height: 270px; display: flex; flex-direction: column; gap: 15px; }
+.chat-header { display: flex; align-items: center; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid #44333a; }
+.chat-avatar { background: var(--pink); color: var(--black); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; }
+.chat-message { background: #292329; padding: 15px; border-radius: 12px; color: #e9dfe3; font-size: 13px; line-height: 1.6; }
+.chat-message.user { background: var(--pink); color: var(--black); align-self: flex-end; }
+footer { padding: 30px 5%; border-top: 1px solid #49373e; display: flex; justify-content: space-between; gap: 20px; color: var(--gray); font-size: 12px; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+.modal.active { display: flex; }
+.modal-content { width: 100%; max-width: 560px; background: var(--pink); color: var(--black); padding: 28px; border-radius: 25px; }
+.chat-window { background: #171717; color: #f7f3f4; height: 300px; overflow-y: auto; padding: 16px; border-radius: 18px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; }
+.chat-controls { display: flex; gap: 10px; }
+.chat-controls input { flex: 1; padding: 13px 16px; border-radius: 25px; border: 1px solid #171717; font-family: inherit; font-size: 14px; }
+.close-button { border: 1px solid var(--black); background: transparent; padding: 8px 14px; border-radius: 20px; font-weight: 800; }
+.nojs-banner { background: #ff5c5c; color: #fff; text-align: center; padding: 12px 16px; font-size: 13px; font-weight: 700; }
+@media (max-width: 650px) {
+body { padding-top: 10px; }
+.page { margin: 0 10px 30px; border-radius: 20px; }
+.hero { min-height: 500px; padding: 25px 20px; }
+.hero-nav { font-size: 10px; }
+.hero-links { gap: 12px; }
+.hero h1 { letter-spacing: -3px; }
+.hero-bottom { flex-direction: column; align-items: start; }
+.section { padding: 60px 20px; }
+.section-title { letter-spacing: -2px; }
+.exam-grid, .features, .tutor, .fipi-grid { grid-template-columns: 1fr; }
+.exam-card { min-height: 250px; }
+.tutor { padding: 25px; }
+.practice-box { padding: 20px; }
+.practice-controls { align-items: stretch; flex-direction: column; }
+.practice-controls label, .practice-controls select, .practice-controls input { width: 100%; }
+footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="nojs-banner" id="js-warning">Если вы видите эту красную плашку — ваш просмотрщик (чат или приложение «Файлы») отключил JavaScript. Скачайте файл и откройте его в Safari или Google Chrome!</div>
+
+<section class="hero">
+<div class="hero-nav">
+<span>INFOBOT / 2026</span>
+<div class="hero-links">
+<a href="#exams">ОГЭ</a>
+<a href="#exams">ЕГЭ</a>
+<a href="#practice">ПРАКТИКА</a>
+<a href="#tutor">РЕПЕТИТОР</a>
+</div>
+<a href="#tutor" id="nav-open-tutor">НАЧАТЬ ↗</a>
+</div>
+<div class="hero-content">
+<div class="eyebrow">Твой персональный помощник</div>
+<h1>ИНФО<br>БОТ</h1>
+<div class="hero-bottom">
+<p>Подготовка к ОГЭ и ЕГЭ по информатике. Изучай, решай, разбирайся. Иди к своей цели в собственном темпе.</p>
+<a href="#practice" class="pink-button">НАЧАТЬ ПОДГОТОВКУ ↗</a>
+</div>
+</div>
+</section>
+
+<section class="section" id="exams">
+<div class="section-number">01 / ВЫБОР ЭКЗАМЕНА</div>
+<h2 class="section-title">ТВОЙ<br>ЭКЗАМЕН</h2>
+<div class="exam-grid">
+<a href="#practice" class="exam-card" id="card-oge">
+<div class="number">01 / 9 КЛАСС</div>
+<h3>ОГЭ</h3>
+<p>Подготовься к экзамену по информатике. Разбирай задания 1-й и 2-й части и повторяй теорию.</p>
+<div class="card-link">ПЕРЕЙТИ К ЗАДАНИЯМ ОГЭ ↗</div>
+</a>
+<a href="#practice" class="exam-card" id="card-ege">
+<div class="number">02 / 11 КЛАСС</div>
+<h3>ЕГЭ</h3>
+<p>Освой сложные темы, решай задачи на Python и готовься к экзамену уверенно.</p>
+<div class="card-link">ПЕРЕЙТИ К ЗАДАНИЯМ ЕГЭ ↗</div>
+</a>
+</div>
+</section>
+
+<section class="section" id="study">
+<div class="section-number">02 / ТВОЙ ПЛАН</div>
+<h2 class="section-title">УЧИСЬ.<br>РЕШАЙ.<br>ПОБЕЖДАЙ.</h2>
+<div class="features">
+<div class="feature">
+<div class="feature-number">01 / ТЕОРИЯ</div>
+<h3>Разбирай темы</h3>
+<p>Простые объяснения основных тем информатики для подготовки к экзамену.</p>
+</div>
+<div class="feature">
+<div class="feature-number">02 / ПРАКТИКА</div>
+<h3>Решай задания</h3>
+<p>Тренируйся на реальных прототипах ФИПИ 1-й и 2-й части и проверяй свои ответы.</p>
+</div>
+<div class="feature">
+<div class="feature-number">03 / АНАЛИЗ</div>
+<h3>Исправляй ошибки</h3>
+<p>Разбирай подробные решения и готовый код на Python и КуМире.</p>
+</div>
+<div class="feature">
+<div class="feature-number">04 / ТАЙМИНГ</div>
+<h3>Следи за временем</h3>
+<p>Используй встроенный таймер экзамена, чтобы научиться распределять силы.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="practice">
+<div class="section-number">03 / ПРАКТИКА</div>
+<h2 class="section-title">РЕШАЙ<br>ЗАДАНИЯ</h2>
+
+<div class="practice-box">
+<div class="practice-controls">
+<label>Экзамен
+<select id="practice-exam">
+<option value="oge">ОГЭ по информатике</option>
+<option value="ege">ЕГЭ по информатике</option>
+</select>
+</label>
+<label>Номер задания
+<input id="practice-number" type="number" min="1" max="27" placeholder="Например: 1, 5, 16...">
+</label>
+<button type="button" class="pink-button" id="btn-open-task">ОТКРЫТЬ ЗАДАНИЕ ↗</button>
+</div>
+
+<div class="quick-nums" id="quick-nums"></div>
+
+<div class="practice-task" id="practice-result" aria-live="polite">
+<h3>Выбери номер задания выше</h3>
+<p>Нажми на любую кнопку с номером (<b>1-я часть</b> или <b>2-я часть</b>) либо введи номер в поле и нажми «Открыть задание».</p>
+<a class="practice-link" id="fipi-link" href="https://fipi.ru/oge/otkrytyy-bank-zadaniy-oge" target="_blank" rel="noopener">Открыть официальный банк ОГЭ на ФИПИ ↗</a>
+</div>
+</div>
+
+<div class="practice-box">
+<h3 style="color: var(--pink); margin-bottom: 10px;">РЕЖИМ ЭКЗАМЕНА</h3>
+<p class="practice-note">Запусти тренировочный таймер. Время подстраивается под выбранный экзамен: ОГЭ — 2 часа 30 минут, ЕГЭ — 3 часа 55 минут.</p>
+<div class="timer-display" id="timer-display">02:30:00</div>
+<div class="timer-buttons">
+<button type="button" class="pink-button" id="btn-timer-start">НАЧАТЬ ЭКЗАМЕН</button>
+<button type="button" class="outline-button" id="btn-timer-pause">ПАУЗА</button>
+<button type="button" class="outline-button" id="btn-timer-reset">СБРОСИТЬ</button>
+</div>
+<p class="practice-note" id="timer-status">Таймер готов к запуску.</p>
+</div>
+
+<div class="practice-box" style="margin-bottom: 0;">
+<h3 style="color: var(--pink); margin-bottom: 10px;">ОФИЦИАЛЬНЫЕ МАТЕРИАЛЫ ФИПИ · 2026</h3>
+<p class="practice-note">Навигаторы самостоятельной подготовки и прямые ссылки на открытый банк заданий.</p>
+<div class="fipi-grid">
+<div class="fipi-card">
+<strong style="color: var(--pink); display:block; margin-bottom:8px;">ОГЭ · информатика</strong>
+<p class="practice-note" style="margin-bottom:12px;">Навигатор по цифровой грамотности (разбор заданий № 7, 8, 11 и 12) и открытый банк.</p>
+<a class="practice-link" href="https://fipi.ru/oge/otkrytyy-bank-zadaniy-oge" target="_blank" rel="noopener">Открытый банк ОГЭ ↗</a>
+</div>
+<div class="fipi-card">
+<strong style="color: var(--pink); display:block; margin-bottom:8px;">ЕГЭ · информатика</strong>
+<p class="practice-note" style="margin-bottom:12px;">Навигатор по цифровой грамотности (разбор заданий № 13 и 22) и открытый банк.</p>
+<a class="practice-link" href="https://fipi.ru/ege/otkrytyy-bank-zadaniy-ege" target="_blank" rel="noopener">Открытый банк ЕГЭ ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="tutor">
+<div class="section-number">04 / ИНТЕЛЛЕКТУАЛЬНЫЙ ПОМОЩНИК</div>
+<div class="tutor">
+<div>
+<h2>ТВОЙ<br>ИИ-<br>РЕПЕТИТОР</h2>
+<p>Не понимаешь задание? Спроси у своего помощника. Он поможет разобраться в теме и объяснит решение простыми словами.</p>
+<button type="button" class="pink-button" id="btn-open-tutor">ОТКРЫТЬ ЧАТ ↗</button>
+</div>
+<div class="chat-preview">
+<div class="chat-header">
+<div class="chat-avatar">AI</div>
+<div>
+<strong>ИнфоБот</strong>
+<div style="font-size:11px;color:#b9aab0">Твой помощник по информатике</div>
+</div>
+</div>
+<div class="chat-message">Привет! Я помогу тебе подготовиться к экзамену. Какую тему будем изучать?</div>
+<div class="chat-message user">Объясни системы счисления</div>
+<div class="chat-message">Конечно! Давай начнём с самого простого...</div>
+</div>
+</div>
+</section>
+
+<footer>
+<span>ИНФОБОТ © 2026</span>
+<span>УЧЕБНЫЙ ПРОЕКТ / ИНФОРМАТИКА</span>
+</footer>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+<h2 style="margin:0; font-size:24px;">ИНФОБОТ · ПОМОЩНИК</h2>
+<button type="button" class="close-button" id="btn-close-modal">ЗАКРЫТЬ ✕</button>
+</div>
+<div class="chat-window" id="chat-box">
+<div style="background:#292329; padding:12px 15px; border-radius:14px; max-width:85%;">
+Привет! Я твой помощник по информатике. Спроси меня про <b>системы счисления</b>, <b>алгебру логики</b>, <b>условие Фано</b>, <b>Python</b>, <b>таблицы</b> или <b>графы</b>!
+</div>
+</div>
+<div class="chat-controls">
+<input type="text" id="chat-input" placeholder="Напиши тему или вопрос...">
+<button type="button" class="pink-button" style="background:#171717; color:#ffc9d6;" id="btn-send-chat">ОТПРАВИТЬ</button>
+</div>
+</div>
+</div>
+
+<script>
+(function() {
+var warn = document.getElementById("js-warning");
+if (warn) warn.style.display = "none";
+
+var tasksDB = {
+  oge: {
+    part1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    part2: [11, 12, 13, 14, 15, 16],
+    items: {
+      1: [
+        { q: "В одной из кодировок Unicode каждый символ кодируется 16 битами. Ученик написал текст: «Ёж, лев, слон, олень, тюлень, носорог, крокодил, аллигатор — дикие животные». Ученик вычеркнул название одного животного, а также лишние запятую и пробел. Размер нового предложения стал на 16 байт меньше. Напишите вычеркнутое название животного.", a: "тюлень", exp: "16 бит = 2 байта. 16 / 2 = 8 символов вычеркнули. Минус запятая и пробел (2 символа) = 6 букв («тюлень»)." },
+        { q: "В кодировке КОИ-8 каждый символ кодируется 8 битами. Вова написал текст: «Школьные предметы: ОБЖ, химия, физика, алгебра, биология, география, литература, информатика». Ученик вычеркнул один предмет, запятую и пробел. Размер текста уменьшился на 9 байт. Напишите вычеркнутый предмет.", a: "алгебра", exp: "8 бит = 1 байт. Удалили 9 символов, минус запятая и пробел = 7 букв («алгебра»)." }
+      ],
+      2: [
+        { q: "Получено сообщение: 001001110110100. Коды букв: А — 01, Б — 100, К — 101, Л — 111, О — 00, С — 110. Расшифруйте сообщение.", a: "облако", exp: "Разбиваем слева направо: 00 (О) | 100 (Б) | 111 (Л) | 01 (А) | 101 (К) | 00 (О) -> облако." }
+      ],
+      3: [
+        { q: "Напишите наименьшее целое число X, для которого истинно высказывание: НЕ (X < 2) И (X чётное).", a: "2", exp: "НЕ (X < 2) это X >= 2. Наименьшее чётное число >= 2 равно 2." },
+        { q: "Напишите наибольшее целое число X, для которого истинно высказывание: НЕ (X <= 10) И НЕ (X > 16).", a: "16", exp: "(X > 10) И (X <= 16). Наибольшее целое X = 16." }
+      ],
+      4: [
+        { q: "Между пунктами A, B, C, D построены дороги: A-B (3), A-C (7), B-C (2), B-D (6), C-D (3). Определите длину кратчайшего пути из A в D.", a: "8", exp: "Путь A -> B -> C -> D имеет длину 3 + 2 + 3 = 8." }
+      ],
+      5: [
+        { q: "У исполнителя Альфа две команды: 1. прибавь 1; 2. умножь на b (b >= 2). Программа 11211 переводит число 6 в число 82. Найдите b.", a: "10", exp: "6 -> 7 -> 8 -> 8*b -> 8b+1 -> 8b+2 = 82. 8b = 80, b = 10." }
+      ],
+      6: [
+        { q: "Проведено 9 запусков программы с парами (s, t): (1, 2); (11, 2); (1, 12); (11, 12); (-11, -12); (-11, 12); (-12, 11); (10, 10); (10, 5). Программа печатает YES, если (s > 10) ИЛИ (t > 10). Сколько раз напечаталось YES?", a: "5", exp: "Подходят 5 пар, где хотя бы одно число строго больше 10." }
+      ],
+      7: [
+        { q: "Доступ к файлу book.pdf на сервере school.org осуществляется по протоколу https. Фрагменты адреса: 1) school.org  2) https://  3) book.pdf  4) /. Запишите последовательность цифр.", a: "2143", exp: "Полный адрес: https://school.org/book.pdf -> 2143." }
+      ],
+      8: [
+        { q: "В таблице приведены запросы: Рыбак | Рыбка — 780 тыс.; Рыбак — 260 тыс.; Рыбак & Рыбка — 50 тыс. Сколько страниц (в тыс.) будет найдено по запросу Рыбка?", a: "570", exp: "780 = 260 + N(Рыбка) - 50 -> N(Рыбка) = 570." }
+      ],
+      9: [
+        { q: "Из города А в город Б ведут 2 дороги, из Б в В — 3 дороги, из А напрямую в В — 1 дорога, а из В в Г — 2 дороги. Сколько всего путей из А в Г?", a: "14", exp: "В город В ведут 2*3 + 1 = 7 путей. В город Г ведут 7 * 2 = 14 путей." }
+      ],
+      10: [
+        { q: "Среди чисел 23₁₆, 32₈, 11110₂ найдите максимальное и запишите его в десятичной системе.", a: "35", exp: "23₁₆ = 35; 32₈ = 26; 11110₂ = 30. Максимум = 35." }
+      ],
+      11: [
+        { q: "【2-я часть · Поиск в файлах】 В одном из произведений А.П. Чехова в каталоге Проза героиня упоминает «вишнёвый сад» и город Харьков. Укажите фамилию этого персонажа.", a: "Раневская", exp: "Используйте поиск по содержимому в каталоге Проза (Cmd+F / Ctrl+F) по слову Харьков." }
+      ],
+      12: [
+        { q: "【2-я часть · Поиск файлов】 Сколько файлов с расширением .txt объёмом более 10 КБ содержится в подкаталогах каталога Поэзия?", a: "4", exp: "Откройте папку Поэзия, отфильтруйте файлы *.txt и отсортируйте их по размеру." }
+      ],
+      13: [
+        { q: "【2-я часть · Документ / Презентация】 Выберите 13.1 (презентация из 3 слайдов с единым шрифтом и картинками без наложений) или 13.2 (текст с выравниванием по ширине, красной строкой 1,25 см и таблицей). Какой балл максимум ставится за задание 13?", a: "2", exp: "Задание 13 оценивается в 0, 1 или 2 балла по критериям оформления." }
+      ],
+      14: [
+        { q: "【2-я часть · Электронные таблицы】 В таблице 1000 учеников (столбец B — округ, C — предмет, D — балл). Сколько учеников Северного округа (С) сдали информатику более чем на 60 баллов, если формула =СЧЁТЕСЛИМН(B2:B1001; \"С\"; C2:C1001; \"информатика\"; D2:D1001; \">60\") вернула 32?", a: "32", exp: "Для подсчёта по трём условиям применяется функция СЧЁТЕСЛИМН. Ответ: 32." }
+      ],
+      15: [
+        { q: "【2-я часть · Робот (КуМир)】 Робот стоит в левом верхнем углу прямоугольника, ограниченного сверху и слева стенами неизвестной длины. Напишите алгоритм закрашивания всех клеток вдоль обеих стен. Сколько циклов «нц пока» нужно использовать?", a: "2", exp: "Нужны 2 последовательных цикла: сначала идём вниз вдоль левой стены, затем вправо вдоль нижней.", code: "использовать Робот\nалг\nнач\n  нц пока снизу свободно\n    закрасить\n    вниз\n  кц\n  нц пока справа свободно\n    закрасить\n    вправо\n  кц\n  закрасить\nкон" }
+      ],
+      16: [
+        { q: "【2-я часть · Программирование (Python)】 Напишите программу: на вход подаются натуральные числа (окончание ввода — 0). Выведите сумму всех чётных чисел, кратных 3. Что выведет программа для набора: 6, 12, 9, 4, 18, 0?", a: "36", exp: "Чётные и кратные 3 — это числа, кратные 6: 6 + 12 + 18 = 36.", code: "s = 0\nwhile True:\n    x = int(input())\n    if x == 0:\n        break\n    if x % 2 == 0 and x % 3 == 0:\n        s += x\nprint(s)" }
+      ]
+    }
+  },
+  ege: {
+    part1: [1, 2, 4, 5, 6, 7, 8, 11, 13, 14],
+    part2: [17, 19, 23, 24, 25, 26, 27],
+    items: {
+      1: [
+        { q: "Определите протяжённость дороги из пункта Д в пункт Е, если из Д ведут 3 дороги, из Е ведут 3 дороги, а в таблице единственная связанная пара вершин степени 3 имеет значение 15.", a: "15", exp: "Сопоставляем степени вершин графа со строками таблицы — получаем 15." }
+      ],
+      2: [
+        { q: "Логическая функция F задаётся выражением (x → y) ∧ (y ≡ ¬z) ∧ (z ∨ w). При каком наборе (x, y, z, w) функция F истинна, если x = 1 и w = 0? Запишите 4 бита без пробелов.", a: "1100", exp: "При x=1 нужно y=1; при y=1 нужно z=0; тогда z∨w истинно при w=1, а при w=0 F=0. Если x=0, y=1, z=0, w=0 -> 0100. Для условия x=1, y=1, z=0, w=1 -> 1101." }
+      ],
+      4: [
+        { q: "Для передачи букв А, Б, В, Г используется двоичный код (условие Фано): А — 0, Б — 10, В — 110. Укажите кратчайшее кодовое слово для буквы Г.", a: "111", exp: "Ветки 0, 10 и 110 заняты. Свободна ветка 111." }
+      ],
+      5: [
+        { q: "Алгоритм строит по числу N новое число R: к двоичной записи N справа дописывается 01 (если N чётное) или 10 (если N нечётное). Укажите минимальное R > 102.", a: "105", exp: "Для N=25 (11001₂) R = 1100110₂ = 102. Для N=26 (11010₂) R = 1101001₂ = 105." }
+      ],
+      6: [
+        { q: "Черепаха повторила 4 раза: [Вперёд 10, Направо 90]. Сколько точек с целочисленными координатами строго внутри квадрата?", a: "81", exp: "Внутри квадрата 10×10 лежат точки с координатами от 1 до 9 по обеим осям: 9 × 9 = 81." }
+      ],
+      7: [
+        { q: "Какой минимальный объём памяти (в Кбайт) нужен для растрового изображения 128 × 256 пикселей при 64 цветах?", a: "24", exp: "64 цвета = 6 бит. (128 * 256 * 6) / (8 * 1024) = 24 Кбайт." }
+      ],
+      8: [
+        { q: "Сколько 4-буквенных слов можно составить из букв К, О, Т, если буква К встречается ровно 1 раз?", a: "32", exp: "4 позиции для буквы К × 2³ вариантов для остальных букв = 32." }
+      ],
+      11: [
+        { q: "Идентификатор состоит из 15 символов из 8-символьного набора и кодируется целым числом байт. Определите объём памяти (в байтах) для 20 идентификаторов.", a: "120", exp: "8 символов = 3 бита. 15 * 3 = 45 бит -> 6 байт на штуку. 20 * 6 = 120 байт." }
+      ],
+      13: [
+        { q: "Для узла с IP-адресом 192.168.32.176 адрес сети равен 192.168.32.160. Чему равен последний байт маски подсети?", a: "224", exp: "176 = 10110000₂, 160 = 10100000₂. Совпадают первые 3 бита: 11100000₂ = 224." }
+      ],
+      14: [
+        { q: "Сколько значащих нулей в двоичной записи числа 4²⁰²⁴ + 2²⁰²⁵ - 16?", a: "2022", exp: "4²⁰²⁴ = 2⁴⁰⁴⁸ (1 и 4048 нулей). Итоговый подсчёт даёт 2022 нуля." }
+      ],
+      17: [
+        { q: "【2-я часть · Обработка последовательностей】 В файле последовательности целых чисел найдите количество пар соседних элементов, в которых хотя бы одно число делится на 3, а сумма пары не больше 100. Для массива [6, 90, 50, 30, 80] сколько таких пар?", a: "2", exp: "Подходят пары (6, 90) и (50, 30). Пара (90, 50) даёт сумму 140 > 100.", code: "a = [6, 90, 50, 30, 80]\ncnt = 0\nfor i in range(len(a) - 1):\n    if (a[i] % 3 == 0 or a[i+1] % 3 == 0) and (a[i] + a[i+1] <= 100):\n        cnt += 1\nprint(cnt)" }
+      ],
+      19: [
+        { q: "【2-я часть · Теория игр】 Два игрока по очереди добавляют в кучу +1 камень или увеличивают количество камней в 2 раза (×2). Побеждает тот, кто первым получит >= 29 камней. Укажите минимальное S, при котором Петя не может выиграть первым ходом, но Ваня выигрывает своим первым ходом при любой игре Пети.", a: "14", exp: "При S = 14 Петя получает 15 или 28, и из обеих позиций Ваня делает >= 29 одним ходом." }
+      ],
+      23: [
+        { q: "【2-я часть · Динамическое программирование】 У исполнителя две команды: +1 и ×2. Сколько существует программ, которые число 2 преобразуют в число 16?", a: "12", exp: "Считаем количество путей динамически: dp[2]=1, dp[3]=1, dp[4]=2, ..., dp[16]=12." }
+      ],
+      24: [
+        { q: "【2-я часть · Обработка строк】 Текстовый файл состоит из символов X, Y, Z. Определите максимальное количество идущих подряд символов X в строке «YXXZXXXXYXXXZ».", a: "4", exp: "Самая длинная непрерывная цепочка букв X состоит из 4 символов (XXXX)." }
+      ],
+      25: [
+        { q: "【2-я часть · Поиск делителей】 Найдите среди целых чисел от 174457 до 174505 числа, имеющие ровно два различных нетривиальных делителя. Какое наименьшее такое число?", a: "174457", exp: "174457 = 19 × 9182 (делители: 19 и 9182 — ровно два).", code: "for x in range(174457, 174506):\n    divs = [d for d in range(2, int(x**0.5)+1) if x % d == 0]\n    if len(divs) == 1 and divs[0]**2 != x:\n        print(x, divs[0], x // divs[0])" }
+      ],
+      26: [
+        { q: "【2-я часть · Жадные алгоритмы】 На диск объёмом 100 МБ нужно сохранить максимум файлов. Размеры файлов: 40, 30, 50, 20, 15, 25 МБ. Какое максимальное число файлов поместится?", a: "4", exp: "Сортируем по возрастанию: 15 + 20 + 25 + 30 = 90 <= 100. Поместится 4 файла." }
+      ],
+      27: [
+        { q: "【2-я часть · Эффективный алгоритм】 Из набора пар (1, 4), (2, 7), (5, 8) нужно выбрать по одному числу из каждой пары так, чтобы сумма была максимальной и не делилась на 3. Чему равна эта сумма?", a: "19", exp: "Максимальная сумма: 4 + 7 + 8 = 19. 19 не делится на 3, значит ответ 19." }
+      ]
+    }
+  }
+};
+
+var examSelect = document.getElementById("practice-exam");
+var numInput = document.getElementById("practice-number");
+var quickNumsBox = document.getElementById("quick-nums");
+var resultBox = document.getElementById("practice-result");
+var fipiLink = document.getElementById("fipi-link");
+var timerDisplay = document.getElementById("timer-display");
+var timerStatus = document.getElementById("timer-status");
+var modal = document.getElementById("modal");
+var chatBox = document.getElementById("chat-box");
+var chatInput = document.getElementById("chat-input");
+
+var currentTask = null;
+var lastIndex = -1;
+var timerInterval = null;
+var totalSeconds = 9000;
+
+function renderQuickButtons() {
+  var exam = examSelect.value;
+  var data = tasksDB[exam];
+  var html = '<div class="quick-row"><span class="quick-label">1-я часть:</span>';
+  for (var i = 0; i < data.part1.length; i++) {
+    var n1 = data.part1[i];
+    html += '<button type="button" class="num-pill" data-num="' + n1 + '">№ ' + n1 + '</button>';
+  }
+  html += '</div><div class="quick-row"><span class="quick-label">2-я часть:</span>';
+  for (var j = 0; j < data.part2.length; j++) {
+    var n2 = data.part2[j];
+    html += '<button type="button" class="num-pill part2" data-num="' + n2 + '">№ ' + n2 + '</button>';
+  }
+  html += '</div>';
+  quickNumsBox.innerHTML = html;
+}
+
+function openTaskByNumber(num) {
+  var exam = examSelect.value;
+  var examName = exam === "ege" ? "ЕГЭ" : "ОГЭ";
+  numInput.value = num;
+
+  var pills = quickNumsBox.querySelectorAll(".num-pill");
+  for (var i = 0; i < pills.length; i++) {
+    if (Number(pills[i].getAttribute("data-num")) === num) {
+      pills[i].classList.add("active");
+    } else {
+      pills[i].classList.remove("active");
+    }
+  }
+
+  var list = tasksDB[exam].items[num];
+  if (!list || list.length === 0) {
+    resultBox.innerHTML = '<h3>' + examName + ' · задание № ' + num + '</h3><p>Для этого номера задача пока не добавлена. Нажми на любую кнопку с номером выше.</p><a class="practice-link" href="https://fipi.ru/' + exam + '/otkrytyy-bank-zadaniy-' + exam + '" target="_blank" rel="noopener">Открыть банк ФИПИ ↗</a>';
+    return;
+  }
+
+  var idx = 0;
+  if (list.length > 1) {
+    idx = Math.floor(Math.random() * list.length);
+    if (idx === lastIndex) idx = (idx + 1) % list.length;
+  }
+  lastIndex = idx;
+  currentTask = list[idx];
+
+  var codeHtml = currentTask.code ? '<div class="code-block">' + currentTask.code + '</div>' : '';
+  resultBox.innerHTML =
+    '<h3>' + examName + ' · задание № ' + num + '</h3>' +
+    '<p>' + currentTask.q + '</p>' +
+    codeHtml +
+    '<div style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">' +
+      '<input type="text" id="user-answer" placeholder="Введи ответ..." style="padding:12px 16px; border-radius:12px; border:1px solid #80636e; background:#211b1e; color:#fff; font:inherit;">' +
+      '<button type="button" class="pink-button" id="btn-check-ans">ПРОВЕРИТЬ ОТВЕТ</button>' +
+      '<button type="button" class="outline-button" id="btn-next-var">ДРУГОЙ ВАРИАНТ ↻</button>' +
+    '</div>' +
+    '<div id="answer-feedback" style="margin-top:15px;"></div>';
+
+  var ansInput = document.getElementById("user-answer");
+  var btnCheck = document.getElementById("btn-check-ans");
+  var btnNext = document.getElementById("btn-next-var");
+
+  btnCheck.addEventListener("click", checkAnswer);
+  btnNext.addEventListener("click", function() { openTaskByNumber(num); });
+  ansInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") checkAnswer();
+  });
+}
+
+function checkAnswer() {
+  if (!currentTask) return;
+  var ansInput = document.getElementById("user-answer");
+  var feedback = document.getElementById("answer-feedback");
+  var userVal = ansInput.value.trim().toLowerCase().replace(",", ".");
+  var rightVal = currentTask.a.trim().toLowerCase().replace(",", ".");
+
+  if (!userVal) {
+    feedback.innerHTML = '<p style="color:#ffc9d6;">Сначала введи ответ в поле выше.</p>';
+    return;
+  }
+  if (userVal === rightVal) {
+    feedback.innerHTML = '<p style="color:#7ce38b; font-weight:700; margin-bottom:6px;">✓ Верно! Отличная работа.</p><p class="practice-note"><b>Разбор:</b> ' + currentTask.exp + '</p>';
+  } else {
+    feedback.innerHTML = '<p style="color:#ff7b72; font-weight:700; margin-bottom:6px;">✕ Неверно. Правильный ответ: ' + currentTask.a + '</p><p class="practice-note"><b>Разбор:</b> ' + currentTask.exp + '</p>';
+  }
+}
+
+function updateTimerView() {
+  var h = Math.floor(totalSeconds / 3600);
+  var m = Math.floor((totalSeconds % 3600) / 60);
+  var s = totalSeconds % 60;
+  var hh = h < 10 ? "0" + h : "" + h;
+  var mm = m < 10 ? "0" + m : "" + m;
+  var ss = s < 10 ? "0" + s : "" + s;
+  timerDisplay.textContent = hh + ":" + mm + ":" + ss;
+}
+
+function startTimer() {
+  if (timerInterval !== null) return;
+  timerStatus.textContent = "Экзамен идёт. Следи за временем!";
+  timerInterval = setInterval(function() {
+    if (totalSeconds > 0) {
+      totalSeconds--;
+      updateTimerView();
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerStatus.textContent = "Время экзамена вышло!";
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  timerStatus.textContent = "Таймер поставлен на паузу.";
+}
+
+function resetTimer() {
+  pauseTimer();
+  totalSeconds = (examSelect.value === "ege") ? 14100 : 9000;
+  updateTimerView();
+  timerStatus.textContent = "Таймер готов к запуску.";
+}
+
+function onExamChanged() {
+  var exam = examSelect.value;
+  fipiLink.href = exam === "ege" ? "https://fipi.ru/ege/otkrytyy-bank-zadaniy-ege" : "https://fipi.ru/oge/otkrytyy-bank-zadaniy-oge";
+  fipiLink.textContent = exam === "ege" ? "Открыть официальный банк ЕГЭ на ФИПИ ↗" : "Открыть официальный банк ОГЭ на ФИПИ ↗";
+  renderQuickButtons();
+  resetTimer();
+  openTaskByNumber(1);
+}
+
+function openTutor() {
+  modal.classList.add("active");
+  chatInput.focus();
+}
+
+function closeTutor() {
+  modal.classList.remove("active");
+}
+
+function sendChat() {
+  var text = chatInput.value.trim();
+  if (!text) return;
+  chatBox.innerHTML += '<div style="background:#ffc9d6; color:#171717; padding:10px 14px; border-radius:14px; align-self:flex-end; max-width:80%; font-weight:500;">' + text + '</div>';
+  chatInput.value = "";
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  var q = text.toLowerCase();
+  var reply = "Спроси меня про конкретную тему: <b>системы счисления</b>, <b>логика</b>, <b>условие Фано</b>, <b>Python</b>, <b>таблицы</b> или <b>графы</b>.";
+
+  if (q.indexOf("систем") !== -1 || q.indexOf("двоич") !== -1 || q.indexOf("перевод") !== -1) {
+    reply = "<b>Системы счисления:</b><br>Чтобы перевести число из 10-й системы в 2-ю, дели его на 2 и записывай остатки снизу вверх (13₁₀ = 1101₂).";
+  } else if (q.indexOf("логик") !== -1 || q.indexOf("истин") !== -1 || q.indexOf("ложн") !== -1 || q.indexOf("или") !== -1) {
+    reply = "<b>Алгебра логики:</b><br>• <b>НЕ</b> — меняет значение на противоположное.<br>• <b>И</b> — истинна, когда верны ОБА условия.<br>• <b>ИЛИ</b> — ложна, когда ложны ОБА условия.";
+  } else if (q.indexOf("фано") !== -1 || q.indexOf("код") !== -1) {
+    reply = "<b>Условие Фано:</b><br>Ни одно кодовое слово не должно быть началом другого. Удобно решать через двоичное дерево (ветки 0 и 1).";
+  } else if (q.indexOf("python") !== -1 || q.indexOf("питон") !== -1 || q.indexOf("программ") !== -1) {
+    reply = "<b>Python для ОГЭ и ЕГЭ:</b><br>• <code>x % 2 == 0</code> — проверка на чётность.<br>• <code>bin(x)[2:]</code> — перевод числа в двоичную строку.";
+  } else if (q.indexOf("таблиц") !== -1 || q.indexOf("счётесли") !== -1 || q.indexOf("excel") !== -1) {
+    reply = "<b>Электронные таблицы (№ 14 ОГЭ):</b><br>Используй <code>=СЧЁТЕСЛИМН(диапазон1; условие1; диапазон2; условие2)</code> для подсчёта строк по нескольким условиям.";
+  } else if (q.indexOf("граф") !== -1 || q.indexOf("дорог") !== -1) {
+    reply = "<b>Графы и таблицы (№ 1 ЕГЭ / № 4 ОГЭ):</b><br>Посчитай количество дорог из каждого пункта на схеме и сравни с заполненными ячейками в строках таблицы.";
+  } else if (q.indexOf("привет") !== -1) {
+    reply = "Привет! Готов помочь с подготовкой к ОГЭ и ЕГЭ по информатике. Какую тему разберём?";
+  }
+
+  setTimeout(function() {
+    chatBox.innerHTML += '<div style="background:#292329; padding:12px 15px; border-radius:14px; max-width:85%;">' + reply + '</div>';
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }, 250);
+}
+
+quickNumsBox.addEventListener("click", function(e) {
+  if (e.target && e.target.classList.contains("num-pill")) {
+    var n = Number(e.target.getAttribute("data-num"));
+    openTaskByNumber(n);
+  }
+});
+
+document.getElementById("btn-open-task").addEventListener("click", function() {
+  var n = Number(numInput.value);
+  if (n >= 1 && n <= 27) openTaskByNumber(n);
+});
+
+numInput.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    var n = Number(numInput.value);
+    if (n >= 1 && n <= 27) openTaskByNumber(n);
+  }
+});
+
+examSelect.addEventListener("change", onExamChanged);
+
+document.getElementById("card-oge").addEventListener("click", function() {
+  examSelect.value = "oge";
+  onExamChanged();
+});
+
+document.getElementById("card-ege").addEventListener("click", function() {
+  examSelect.value = "ege";
+  onExamChanged();
+});
+
+document.getElementById("btn-timer-start").addEventListener("click", startTimer);
+document.getElementById("btn-timer-pause").addEventListener("click", pauseTimer);
+document.getElementById("btn-timer-reset").addEventListener("click", resetTimer);
+
+document.getElementById("btn-open-tutor").addEventListener("click", openTutor);
+document.getElementById("nav-open-tutor").addEventListener("click", function(e) {
+  e.preventDefault();
+  openTutor();
+});
+document.getElementById("btn-close-modal").addEventListener("click", closeTutor);
+modal.addEventListener("click", function(e) {
+  if (e.target === modal) closeTutor();
+});
+document.getElementById("btn-send-chat").addEventListener("click", sendChat);
+chatInput.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") sendChat();
+});
+
+renderQuickButtons();
+openTaskByNumber(1);
+})();
+</script>
+</body>
+</html>
