@@ -782,15 +782,6 @@ function onExamChanged() {
   fipiLink.href = exam === "ege" ? "https://fipi.ru/ege/otkrytyy-bank-zadaniy-ege" : "https://fipi.ru/oge/otkrytyy-bank-zadaniy-oge";
   fipiLink.textContent = exam === "ege" ? "Открыть официальный банк ЕГЭ на ФИПИ ↗" : "Открыть официальный банк ОГЭ на ФИПИ ↗";
   
-document.querySelectorAll(".theory-tab").forEach(function(tab){
-  tab.addEventListener("click",function(){
-    document.querySelectorAll(".theory-tab").forEach(function(t){t.classList.remove("active");});
-    document.querySelectorAll(".theory-panel").forEach(function(p){p.classList.remove("active");});
-    tab.classList.add("active");
-    document.getElementById(tab.dataset.theory).classList.add("active");
-  });
-});
-
 renderQuickButtons();
   resetTimer();
   openTaskByNumber(1);
@@ -854,6 +845,18 @@ numInput.addEventListener("keydown", function(e) {
     var n = Number(numInput.value);
     if (n >= 1 && n <= 27) openTaskByNumber(n);
   }
+});
+
+// Переключение вкладок теории подключается один раз при загрузке страницы,
+// а не только после смены экзамена — поэтому ЕГЭ открывается с первого клика.
+document.querySelectorAll(".theory-tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    document.querySelectorAll(".theory-tab").forEach(function(t){t.classList.remove("active");});
+    document.querySelectorAll(".theory-panel").forEach(function(p){p.classList.remove("active");});
+    tab.classList.add("active");
+    var panel = document.getElementById(tab.dataset.theory);
+    if(panel) panel.classList.add("active");
+  });
 });
 
 examSelect.addEventListener("change", onExamChanged);
